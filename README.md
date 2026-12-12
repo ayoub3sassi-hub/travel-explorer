@@ -4,22 +4,36 @@ A Flutter application that allows users to explore countries around the world, d
 
 ## ✨ Features
 
-- **Explore Countries:** Browse countries using the REST Countries API.
-- **Search:** Find countries by name.
+- **Explore Countries:** Browse countries using the REST Countries v5 API.
+- **Search:** Find countries by name in real time.
 - **Filter by Region:** Filter countries by geographical region.
-- **Sorting:** Sort countries by name or population.
+- **Sorting:** Sort countries by name or population, in ascending or descending order.
 - **Country Details:** View flags, capitals, regions, population, and official names.
 - **Favorites:** Save favorite countries locally.
-- **Country Comparison:** Compare two countries side by side.
 - **Weather Information:** Display current weather conditions using Open-Meteo.
-- **My Trips:** Add, view, and delete trips with dates and notes.
+- **My Trips:** Add, view, and delete trips with destinations, dates, and notes.
 - **Local Storage:** Keep favorites and trips saved using SharedPreferences.
+
+## ⭐ Personal Twist: Country Comparison
+
+Travel Explorer includes a country comparison feature that allows users to select two countries and compare them side by side.
+
+The comparison displays:
+
+- Country flags and names.
+- Capitals and geographical regions.
+- Population.
+- Area in square kilometers.
+- Currency.
+- Official names and country codes.
+
+This feature helps users evaluate different destinations and make more informed travel decisions.
 
 ## 🛠️ Technologies Used
 
 - **Flutter & Dart** – Application development.
 - **Provider** – State management.
-- **REST Countries API** – Country information.
+- **REST Countries v5 API** – Country information.
 - **Open-Meteo API** – Weather information.
 - **SharedPreferences** – Local data persistence.
 - **HTTP** – API requests.
@@ -109,6 +123,8 @@ Replace `YOUR_API_KEY` with your own REST Countries API key.
 
 **Important:** Never commit or publish your API key.
 
+For Chrome, make sure `localhost` is included in the API key's allowed origins.
+
 ## 🧪 Testing
 
 Run the application tests with:
@@ -132,3 +148,4 @@ GitHub: [@ayoub3sassi-hub](https://github.com/ayoub3sassi-hub)
 ---
 
 Developed with Flutter ❤️
+
