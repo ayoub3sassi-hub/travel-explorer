@@ -6,7 +6,6 @@ class WeatherService {
   Future<Map<String, dynamic>> getWeatherByCapital(
     String capital,
   ) async {
-    // 1. Rechercher les coordonnées de la capitale
     final geoUrl = Uri.https(
       'geocoding-api.open-meteo.com',
       '/v1/search',
@@ -34,7 +33,6 @@ class WeatherService {
     final latitude = results[0]['latitude'];
     final longitude = results[0]['longitude'];
 
-    // 2. Récupérer la météo
     final weatherUrl = Uri.https(
       'api.open-meteo.com',
       '/v1/forecast',
@@ -54,7 +52,7 @@ class WeatherService {
 
     final weatherData = jsonDecode(weatherResponse.body);
 
-    return weatherData['current'];
+    return Map<String, dynamic>.from(weatherData['current']);
   }
 }
 

@@ -132,3 +132,27 @@ J'ai demandé de m'aider à améliorer la gestion des pays avec Provider, à ajo
 **4. Ce que j'ai appris**
 
 J'ai mieux compris le rôle de Provider pour centraliser l'état de l'application et l'intérêt de séparer le modèle, le service et l'interface utilisateur.
+## 2026-12-12 — Ajout de la météo dans Country Comparison
+
+**1. Ce que j'ai demandé à l'IA**
+
+J'ai demandé comment intégrer les données météorologiques dans la comparaison de deux pays.
+
+**2. Ce que l'IA a proposé**
+
+- Réutiliser le `WeatherService` existant.
+- Transformer `ComparisonScreen` en `StatefulWidget`.
+- Utiliser deux `FutureBuilder` pour afficher les données météo.
+- Afficher la température, l'humidité et la vitesse du vent.
+
+**3. Ce que j'ai vérifié et corrigé**
+
+- J'ai corrigé un problème lié au contenu du fichier `weather_service.dart`.
+- J'ai vérifié les imports du service dans les deux écrans.
+- J'ai testé la comparaison de deux pays.
+- J'ai exécuté `flutter analyze` et `flutter test`.
+- Les erreurs de compilation ont disparu et les tests passent.
+
+**4. Ce que j'ai appris**
+
+J'ai compris comment réutiliser un service existant, gérer deux requêtes asynchrones et afficher leurs résultats avec `FutureBuilder`.
