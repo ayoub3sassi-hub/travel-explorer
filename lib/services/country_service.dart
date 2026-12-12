@@ -1,3 +1,4 @@
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -14,7 +15,7 @@ class CountryService {
 
   Future<List<Country>> fetchCountries() async {
     if (apiKey.isEmpty) {
-      throw Exception('Clé API manquante.');
+      throw Exception('API key is missing. Please configure your API key.');
     }
 
     try {
@@ -25,9 +26,11 @@ class CountryService {
       while (hasMore) {
         final uri = Uri.parse(baseUrl).replace(
           queryParameters: {
-            'limit': '100',
-            'offset': offset.toString(),
-          },
+  'limit': '100',
+  'offset': offset.toString(),
+  'response_fields':
+      'names,capitals,region,flag,population,codes,area,currencies',
+},
         );
 
         final response = await http.get(
@@ -38,35 +41,54 @@ class CountryService {
         ).timeout(const Duration(seconds: 15));
 
         if (response.statusCode != 200) {
-          throw Exception(
-            'Erreur API : ${response.statusCode}',
-          );
+          switch (response.statusCode) {
+            case 401:
+              throw Exception('Invalid API key.');
+            case 403:
+              throw Exception('API access forbidden. Check your API key settings.');
+            case 429:
+              throw Exception('API quota exceeded. Please try again later.');
+            default:
+              if (response.statusCode >= 500) {
+                throw Exception('The API server is currently unavailable.');
+              }
+              throw Exception('API error: ${response.statusCode}');
+          }
         }
 
         final decoded = jsonDecode(response.body);
         final data = decoded['data'];
 
+        if (data == null || data['objects'] == null) {
+          throw Exception('Invalid API response.');
+        }
+
         final List objects = data['objects'];
 
         countries.addAll(
-          objects.map((item) => Country.fromJson(item)),
+          objects.map(
+            (item) => Country.fromJson(item),
+          ),
         );
 
         final meta = data['meta'];
-        hasMore = meta['more'] == true;
+        hasMore = meta != null && meta['more'] == true;
 
         offset += 100;
       }
 
       if (countries.isEmpty) {
-        throw Exception('Aucun pays trouvé.');
+        throw Exception('No countries found.');
       }
 
       return countries;
     } on TimeoutException {
-      throw Exception('Délai dépassé.');
+      throw Exception('Request timed out. Check your connection.');
     } on http.ClientException {
-      throw Exception('Erreur de connexion Internet.');
+      throw Exception('Network error. Check your Internet connection.');
+    } on FormatException {
+      throw Exception('Invalid data received from the API.');
     }
   }
 }
+

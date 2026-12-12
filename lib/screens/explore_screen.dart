@@ -17,10 +17,6 @@ class ExploreScreen extends StatefulWidget {
 }
 
 class _ExploreScreenState extends State<ExploreScreen> {
-  String _search = '';
-  String _selectedRegion = 'All';
-  String _sortBy = 'Name Ascending';
-
   int _selectedIndex = 0;
 
   final List<String> _regions = [
@@ -31,38 +27,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
     'Europe',
     'Oceania',
   ];
-
-  List<Country> _filterCountries(List<Country> countries) {
-    final result = countries.where((country) {
-      final matchesName = country.name
-          .toLowerCase()
-          .contains(_search.toLowerCase());
-
-      final matchesRegion = _selectedRegion == 'All' ||
-          country.region == _selectedRegion;
-
-      return matchesName && matchesRegion;
-    }).toList();
-
-    switch (_sortBy) {
-      case 'Name Ascending':
-        result.sort((a, b) => a.name.compareTo(b.name));
-        break;
-      case 'Name Descending':
-        result.sort((a, b) => b.name.compareTo(a.name));
-        break;
-      case 'Population Ascending':
-        result.sort((a, b) =>
-            (a.population ?? 0).compareTo(b.population ?? 0));
-        break;
-      case 'Population Descending':
-        result.sort((a, b) =>
-            (b.population ?? 0).compareTo(a.population ?? 0));
-        break;
-    }
-
-    return result;
-  }
 
   void _toggleComparison(
     Country country,
@@ -128,7 +92,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
     CountryProvider provider,
     ComparisonProvider comparison,
   ) {
-    final countries = _filterCountries(provider.countries);
+    final countries = provider.filteredCountries;
 
     return Column(
       children: [
@@ -140,18 +104,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
               prefixIcon: Icon(Icons.search),
               border: OutlineInputBorder(),
             ),
-            onChanged: (value) {
-              setState(() {
-                _search = value;
-              });
-            },
+            onChanged: provider.setSearch,
           ),
         ),
 
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: DropdownButtonFormField<String>(
-            value: _sortBy,
+            initialValue: provider.sortBy,
             decoration: const InputDecoration(
               labelText: 'Sort countries by',
               border: OutlineInputBorder(),
@@ -176,9 +136,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             ],
             onChanged: (value) {
               if (value != null) {
-                setState(() {
-                  _sortBy = value;
-                });
+                provider.setSort(value);
               }
             },
           ),
@@ -189,7 +147,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: DropdownButtonFormField<String>(
-            value: _selectedRegion,
+            initialValue: provider.selectedRegion,
             decoration: const InputDecoration(
               labelText: 'Filter by region',
               border: OutlineInputBorder(),
@@ -202,9 +160,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             }).toList(),
             onChanged: (value) {
               if (value != null) {
-                setState(() {
-                  _selectedRegion = value;
-                });
+                provider.setRegion(value);
               }
             },
           ),

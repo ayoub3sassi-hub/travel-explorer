@@ -14,13 +14,70 @@ class CountryProvider extends ChangeNotifier {
   bool _isLoading = true;
   String? _error;
 
+  String _search = '';
+  String _selectedRegion = 'All';
+  String _sortBy = 'Name Ascending';
+
   List<Country> get countries => _countries;
   List<Country> get favorites => _favorites;
   bool get isLoading => _isLoading;
   String? get error => _error;
 
+  String get search => _search;
+  String get selectedRegion => _selectedRegion;
+  String get sortBy => _sortBy;
+
+  List<Country> get filteredCountries {
+    List<Country> result = _countries.where((country) {
+      final matchesSearch =
+          country.name.toLowerCase().contains(_search.toLowerCase());
+
+      final matchesRegion = _selectedRegion == 'All' ||
+          country.region == _selectedRegion;
+
+      return matchesSearch && matchesRegion;
+    }).toList();
+
+    switch (_sortBy) {
+  case 'Name Ascending':
+    result.sort((a, b) => a.name.compareTo(b.name));
+    break;
+
+  case 'Name Descending':
+    result.sort((a, b) => b.name.compareTo(a.name));
+    break;
+
+  case 'Population Ascending':
+    result.sort((a, b) =>
+        (a.population ?? 0).compareTo(b.population ?? 0));
+    break;
+
+  case 'Population Descending':
+    result.sort((a, b) =>
+        (b.population ?? 0).compareTo(a.population ?? 0));
+    break;
+}
+
+    return result;
+  }
+
+  void setSearch(String value) {
+    _search = value;
+    notifyListeners();
+  }
+
+  void setRegion(String value) {
+    _selectedRegion = value;
+    notifyListeners();
+  }
+
+  void setSort(String value) {
+    _sortBy = value;
+    notifyListeners();
+  }
+
   Future<void> loadCountries() async {
-    _isLoading = true;
+    _isLoading = _countries.isEmpty;
     _error = null;
     notifyListeners();
 
@@ -37,7 +94,7 @@ class CountryProvider extends ChangeNotifier {
         return savedFavorites.contains(id);
       }).toList();
     } catch (e) {
-      _error = 'Impossible de charger les pays.';
+      _error = e.toString().replaceFirst('Exception: ', '');
     }
 
     _isLoading = false;

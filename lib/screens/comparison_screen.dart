@@ -12,6 +12,15 @@ class ComparisonScreen extends StatelessWidget {
     required this.country2,
   });
 
+  String _formatNumber(num? value) {
+    if (value == null) return 'Unknown';
+
+    return value.toStringAsFixed(0).replaceAllMapped(
+      RegExp(r'\B(?=(\d{3})+(?!\d))'),
+      (match) => ',',
+    );
+  }
+
   Widget _buildComparisonRow(
     String label,
     String value1,
@@ -132,8 +141,24 @@ class ComparisonScreen extends StatelessWidget {
 
             _buildComparisonRow(
               'Population',
-              country1.population?.toString() ?? 'Unknown',
-              country2.population?.toString() ?? 'Unknown',
+              _formatNumber(country1.population),
+              _formatNumber(country2.population),
+            ),
+
+            _buildComparisonRow(
+              'Area (km²)',
+              country1.area == null
+                  ? 'Unknown'
+                  : _formatNumber(country1.area),
+              country2.area == null
+                  ? 'Unknown'
+                  : _formatNumber(country2.area),
+            ),
+
+            _buildComparisonRow(
+              'Currency',
+              country1.currency ?? 'Unknown',
+              country2.currency ?? 'Unknown',
             ),
 
             _buildComparisonRow(
@@ -153,3 +178,4 @@ class ComparisonScreen extends StatelessWidget {
     );
   }
 }
+
