@@ -107,3 +107,28 @@ AI was used as a learning and development assistant throughout this project. Its
 I used the explanations to understand Flutter concepts, debug errors, organize the code, and improve the application.
 
 I understand that I am responsible for the final code and must be able to explain and modify every part of the project during the oral defense.
+## 2026-12-12 — Amélioration de l'architecture et de la comparaison
+
+**1. Ce que j'ai demandé à l'IA**
+
+J'ai demandé de m'aider à améliorer la gestion des pays avec Provider, à ajouter des informations supplémentaires pour la comparaison et à améliorer la gestion des erreurs de l'API.
+
+**2. Ce que l'IA a proposé**
+
+- Centraliser la recherche, le filtre par région et le tri dans `CountryProvider`.
+- Ajouter la superficie et la devise dans le modèle `Country`.
+- Adapter `CountryService` pour récupérer les nouveaux champs depuis REST Countries v5.
+- Afficher les informations supplémentaires dans l'écran de comparaison.
+- Améliorer les messages d'erreur de chargement.
+
+**3. Ce que j'ai vérifié et adapté**
+
+- J'ai intégré les modifications dans les fichiers concernés.
+- J'ai vérifié que les informations de superficie et de devise s'affichent correctement.
+- J'ai testé le fonctionnement de l'application.
+- J'ai exécuté `flutter test` et les tests ont réussi.
+- J'ai envoyé les modifications sur GitHub avec le commit `e9299d9`.
+
+**4. Ce que j'ai appris**
+
+J'ai mieux compris le rôle de Provider pour centraliser l'état de l'application et l'intérêt de séparer le modèle, le service et l'interface utilisateur.
